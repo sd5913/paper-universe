@@ -1,0 +1,1 @@
+V3: fairy unlock stored locally when Living World starts its existing emergence; native fairy retained in Living World, same artwork used elsewhere. Book animation 320ms, content swap at midpoint, previews preloaded. V2 fullscreen and chapter return retained. Browser playtesting pending. Shared energy not implemented. Storage is origin-specific.
