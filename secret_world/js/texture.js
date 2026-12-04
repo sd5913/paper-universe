@@ -92,6 +92,7 @@ const TextureManager = {
       push();
       imageMode(CORNER);
       image(this.bgImage, 0, 0, CONFIG.CANVAS_W, CONFIG.CANVAS_H);
+      noStroke(); fill(20,12,25,100*(1-litAmount)); rect(0,0,CONFIG.CANVAS_W,CONFIG.CANVAS_H);
       pop();
 
       // 仍可叠加轻微纸张纹理，让交互元素与背景更融合

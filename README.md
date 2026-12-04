@@ -112,3 +112,8 @@
 
 - **Interactive Design, Visual Assets & Creative Coding:** Paper Universe Project Team
 - **Core Module (*Living World: The Origami Meadow*):** Designed and engineered with a human-centered, tactile craft philosophy.
+## Narrative and audiovisual polish (December 4)
+
+Run the static experience from the repository root with `uv run python -m http.server 8012` and open `http://127.0.0.1:8012/`. Click to enable browser audio. The Sound control toggles the new synthesized music and effects; Start Over clears story and discovery progress after confirmation. Crystal World uses seven separate WebP sprites, English instructions, and a stationary camera during the heart awakening. The original three recipes and progress identifiers are retained. Music is an original procedural note sequence, not a licensed recording.
+
+Validation still required on the target browser: complete all three worlds using actual pointer interactions, listen to each weather effect, check the recipe book and final heart, verify the restored home and reset. The Living World still relies on its existing large embedded assets and external p5.js CDN. Browser autoplay and cross-document transitions vary by browser.

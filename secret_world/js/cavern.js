@@ -4,22 +4,22 @@
    ============================================
    【故事背景】
    小精灵跟随纸蝴蝶进入地底洞窟，这里沉睡着
-   维系整个折纸世界能量的"折纸之心"。洞窟漆黑
+   维系整个折纸世界能量的"Origami Heart"。洞窟漆黑
    一片，需要利用自然元素与矿石的结合，点亮
    整个地底世界。
 
    【合成链】
-   1. 岩石 + 春雨 = 原石（多面体折纸矿石生长）
-   2. 原石 + 太阳 = 发光水晶（粉白色光晕+几何光斑）
-   3. 发光水晶 + 野花丛 = 折纸之心（生命之树展开）
+   1. Rock + Spring Rain = Raw Stone（多面体折纸矿石生长）
+   2. Raw Stone + Sun = Luminous Crystal（粉白色光晕+几何光斑）
+   3. Luminous Crystal + Wildflowers = Origami Heart（生命之树展开）
 
    【交互动词】
-   拖拽元素使其重叠 → 自动检测配方 → 合成新物质
+   Drag elements使其重叠 → 自动检测Recipes → 合成新物质
 
    【视觉特色】
    - 暖棕剪纸洞窟（弧形分层纸边）
-   - 元素与场景融合（岩石生根、云垂藤蔓、花长茎、日在窗框）
-   - 粉白水晶发光与折纸之心
+   - 元素与场景融合（Rock生根、云垂藤蔓、花长茎、日在窗框）
+   - 粉白水晶发光与Origami Heart
    ============================================ */
 
 // ===== 缓动函数 =====
@@ -123,7 +123,7 @@ class GameElement {
     this.x = x; this.y = y;
     this.homeX = x; this.homeY = y;
     this.vx = 0; this.vy = 0;
-    this.size = type === 'heart' ? 50 : (type === 'sun' ? 38 : 34);
+    this.size = type === 'heart' ? 55 : 48;
     this.dragging = false;
     this.dragOffX = 0; this.dragOffY = 0;
     this.bobPhase = random(TWO_PI);
@@ -178,22 +178,17 @@ class GameElement {
     translate(this.x, this.y + bob);
     scale(s);
 
-    // 绘制元素与场景的连接（藤蔓/根须/茎），让它看起来不是独立个体
-    // 当使用外部背景图时，背景已包含这些连接，跳过绘制
-    if (!TextureManager.bgImage) {
-      this._drawAnchors();
+    const art = crystalArt[this.type];
+    if (art && art.width > 1) {
+      push(); imageMode(CENTER);
+      if (this.type === 'sun') rotate(this.bobPhase * .08);
+      if (this.type === 'flowers') rotate(sin(this.bobPhase)*.035);
+      if (this.type === 'heart' && STATE.heartActivated) scale(1 + .035*sin(this.bobPhase*2));
+      if (this.type === 'heart' && !STATE.heartActivated) tint(150, 110);
+      if (this.type === 'crystal' || (this.type === 'heart' && STATE.heartActivated)) { drawingContext.shadowColor='#f8c6ff'; drawingContext.shadowBlur=18+8*sin(this.bobPhase); }
+      const d=this.size*2, k=d/max(art.width,art.height);
+      image(art,0,0,art.width*k,art.height*k); pop();
     }
-
-    switch (this.type) {
-      case 'rock':      this._drawRock(); break;
-      case 'rain':      this._drawRain(); break;
-      case 'sun':       this._drawSun(); break;
-      case 'flowers':   this._drawFlowers(); break;
-      case 'raw_stone': this._drawRawStone(); break;
-      case 'crystal':   this._drawCrystal(); break;
-      case 'heart':     this._drawHeart(); break;
-    }
-
     // 标签
     if (this.scale > 0.5) {
       fill(CONFIG.PALETTE.paper);
@@ -210,7 +205,7 @@ class GameElement {
   // --- 元素与场景的连接件 ---
   _drawAnchors() {
     if (this.type === 'rock') {
-      // 从岩石底部向下生根
+      // 从Rock底部向下生根
       for (let i = -2; i <= 2; i++) {
         drawVine(i * 8, this.size * 0.7, i * 12, this.size * 1.6,
                  2, 90, 70, 55, 120);
@@ -230,7 +225,7 @@ class GameElement {
     }
   }
 
-  // --- 岩石：左下角棕色几何石块堆 ---
+  // --- Rock：左下角棕色几何石块堆 ---
   _drawRock() {
     let s = this.size;
     push();
@@ -260,7 +255,7 @@ class GameElement {
     pop();
   }
 
-  // --- 春雨：灰色云朵 + 垂下的藤蔓雨滴 ---
+  // --- Spring Rain：灰色云朵 + 垂下的藤蔓雨滴 ---
   _drawRain() {
     let s = this.size;
     // 云朵（由几个椭圆组成）
@@ -317,7 +312,7 @@ class GameElement {
     }
   }
 
-  // --- 太阳：暖金色太阳 ---
+  // --- Sun：暖金色Sun ---
   _drawSun() {
     let s = this.size;
     let rot = this.bobPhase * 0.15;
@@ -343,7 +338,7 @@ class GameElement {
     drawingContext.shadowOffsetY = 0;
     pop();
 
-    // 太阳本体
+    // Sun本体
     drawPaperEllipse(s * 1.25, s * 1.25,
       255, 214, 130,   // base: 金黄
       255, 250, 220    // top: 暖白
@@ -356,7 +351,7 @@ class GameElement {
     circle(-s * 0.1, -s * 0.15, s * 0.2);
   }
 
-  // --- 野花丛：右下角茂密花丛 + 枝叶 ---
+  // --- Wildflowers：右下角茂密花丛 + 枝叶 ---
   _drawFlowers() {
     let s = this.size;
     // 底层叶子/草丛
@@ -419,7 +414,7 @@ class GameElement {
     }
   }
 
-  // --- 原石：暖灰棕多面体 ---
+  // --- Raw Stone：暖灰棕多面体 ---
   _drawRawStone() {
     let s = this.size;
     let rot = this.bobPhase * 0.08;
@@ -439,7 +434,7 @@ class GameElement {
     pop();
   }
 
-  // --- 发光水晶：粉白暖色水晶簇 ---
+  // --- Luminous Crystal：粉白暖色水晶簇 ---
   _drawCrystal() {
     let s = this.size;
     let g = this.glow;
@@ -494,7 +489,7 @@ class GameElement {
     }
   }
 
-  // --- 折纸之心：中央粉白几何心形水晶 ---
+  // --- Origami Heart：中央粉白几何心形水晶 ---
   _drawHeart() {
     let s = this.size;
     let prog = STATE.heartActivationProgress;
@@ -683,11 +678,11 @@ class CrystalCavern {
       this.elements.push(el);
     }
 
-    // 生成洞窟中央的折纸之心（未激活状态）
+    // 生成洞窟中央的Origami Heart（未激活状态）
     this.heartElement = new GameElement('heart', CONFIG.CANVAS_W / 2, 260);
     this.heartElement.size = 55;
     this.heartElement.targetScale = 0.85;
-    this.elements.push(this.heartElement);
+    // Reveal only after the final recipe.
 
     EventBus.emit('cavern:ready', {});
   }
@@ -704,13 +699,13 @@ class CrystalCavern {
     this.elements = this.elements.filter(e => !e.consumed);
 
     // 确保心元素在列表中
-    if (this.heartElement && !this.heartElement.consumed) {
+    if (STATE.heartActivated && this.heartElement && !this.heartElement.consumed) {
       if (!this.elements.includes(this.heartElement)) {
         this.elements.push(this.heartElement);
       }
     }
 
-    // 洞窟亮度渐变
+    // Cavern light渐变
     let targetLit = STATE.discoveredRecipes.size / 3 * 0.8;
     if (STATE.heartActivated) targetLit = 1;
     STATE.cavernLit += (targetLit - STATE.cavernLit) * min(1, dt * 2);
@@ -718,8 +713,8 @@ class CrystalCavern {
     // 心觉醒进度
     if (STATE.heartActivated) {
       STATE.heartActivationProgress = min(1, STATE.heartActivationProgress + dt * 0.25);
-      STATE.cameraTargetZoom = 0.7; // 镜头拉远
-      STATE.elementsPulse = min(1, STATE.elementsPulse + dt * 0.5);
+      STATE.cameraTargetZoom = 1; // 镜头拉远
+      STATE.elementsPulse = 0;
     }
     STATE.cameraZoom += (STATE.cameraTargetZoom - STATE.cameraZoom) * min(1, dt * 1.5);
 
@@ -881,7 +876,7 @@ class CrystalCavern {
     let recipe = findRecipe(elA.type, elB.type);
     if (!recipe) {
       AudioManager.fail();
-      notify('这两个元素无法合成…', '#888');
+      notify('These elements do not combine.', '#888');
       this.synthCooldown = 0.5;
       return;
     }
@@ -897,7 +892,7 @@ class CrystalCavern {
     // 生成合成粒子
     this._spawnSynthParticles(mx, my, recipe);
 
-    // 如果产出是折纸之心 → 激活心
+    // 如果产出是Origami Heart → 激活心
     if (recipe.output === 'heart') {
       this._activateHeart();
     } else {
@@ -908,17 +903,18 @@ class CrystalCavern {
       this.elements.push(newEl);
 
       // 记录发现
+      const firstDiscovery = !PaperProgress.ids("secret").includes(recipe.output);
       STATE.discoveredRecipes.add(recipe.output); PaperProgress.add("secret",recipe.output);
       AudioManager.synthSuccess();
 
-      notify('✦ 合成：' + recipe.name + '！', ELEMENT_INFO[recipe.output].color);
+      notify('✦ ' + (firstDiscovery ? 'New Discovery: ' : 'Created: ') + recipe.name + '!', ELEMENT_INFO[recipe.output].color);
 
       // 特殊效果
       if (recipe.output === 'raw_stone') {
         AudioManager.rainDrop();
       } else if (recipe.output === 'crystal') {
         AudioManager.crystalChime();
-        this.cameraShake = 0.3;
+        this.cameraShake = 0;
       }
     }
 
@@ -942,14 +938,18 @@ class CrystalCavern {
     }
   }
 
-  // ===== 折纸之心觉醒 =====
+  // ===== Origami Heart觉醒 =====
   _activateHeart() {
     STATE.heartActivated = true;
+    this.elements.push(this.heartElement);
+    this.heartElement.targetScale = 1.85;
+    this.heartElement.homeX = CONFIG.CANVAS_W/2;
+    this.heartElement.homeY = 260;
     STATE.discoveredRecipes.add('heart'); PaperProgress.add('secret','heart');
     AudioManager.heartAwaken();
-    this.cameraShake = 1.5;
+    this.cameraShake = 0;
 
-    notify('✦✦ 折纸之心已激活！世界正在恢复生机…', '#FFFFFF');
+    notify('The Origami Heart has awakened!', '#FFFFFF');
 
     // 大量觉醒粒子
     for (let i = 0; i < 80; i++) {
@@ -984,7 +984,7 @@ class CrystalCavern {
   // ===== 重置 =====
   reset() {
     this.init();
-    notify('洞窟已重置', CONFIG.PALETTE.accent);
+    notify('Cavern reset', CONFIG.PALETTE.accent);
   }
 
   getProgress() {

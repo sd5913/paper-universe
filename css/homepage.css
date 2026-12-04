@@ -452,3 +452,4 @@ html[data-magic="restored"] .home-screen.magic-return {
         animation: none;
     }
 }
+html[data-magic="restored"] .home-screen.magic-return::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:19;background:radial-gradient(ellipse at center,#fff5ce 0%,#fff5ce55 40%,transparent 75%);animation:restoration-light 2.2s ease-out both}@keyframes restoration-light{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}@media(prefers-reduced-motion:reduce){html[data-magic="restored"] .home-screen.magic-return::after{animation:none;opacity:0}}

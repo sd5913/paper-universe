@@ -30,7 +30,7 @@ const AudioManager = {
 
   // --- 基础振荡器音 ---
   _tone(freq, duration, type, vol, attack, decay) {
-    if (!this.enabled || !this.ctx) return;
+    if (!this.enabled || !this.ctx || localStorage.getItem('paper-universe:sound-off')==='1') return;
     type = type || 'sine';
     vol = vol || 0.3;
     attack = attack || 0.01;
@@ -54,7 +54,7 @@ const AudioManager = {
 
   // --- 噪声脉冲（用于纸张声） ---
   _noise(duration, vol, filterFreq) {
-    if (!this.enabled || !this.ctx) return;
+    if (!this.enabled || !this.ctx || localStorage.getItem('paper-universe:sound-off')==='1') return;
     vol = vol || 0.15;
     filterFreq = filterFreq || 2000;
 
@@ -135,7 +135,7 @@ const AudioManager = {
 
   // 折纸之心觉醒 — 渐强和弦序列
   heartAwaken() {
-    if (!this.enabled || !this.ctx) return;
+    if (!this.enabled || !this.ctx || localStorage.getItem('paper-universe:sound-off')==='1') return;
     let chords = [
       { freqs: [261, 329, 392], time: 0 },
       { freqs: [294, 370, 440], time: 800 },
