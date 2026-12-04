@@ -5,8 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paper Universe - Chapters</title>
+
     <link rel="stylesheet" href="css/book.css">
-<link rel="stylesheet" href="css/story.css"><script src="js/progress.js"></script></head>
+    <link rel="stylesheet" href="css/story.css">
+    <link rel="stylesheet" href="css/book-magic.css">
+    <link rel="stylesheet" href="css/world-turn.css">
+
+    <script src="js/progress.js"></script>
+
+    <script>
+        function updateBookMagic() {
+            document.documentElement.dataset.magic =
+                PaperProgress.complete() ? "restored" : "lost";
+        }
+
+        updateBookMagic();
+
+        window.addEventListener("pageshow", updateBookMagic);
+        window.addEventListener("storage", updateBookMagic);
+    </script>
+</head>
 
 <body>
 
@@ -23,45 +41,77 @@
             <div class="storybook" id="storybook">
 
                 <!-- Left page -->
+
                 <div class="left-page">
                     <div class="page-inner">
-                        <span class="small-label">A NEW ADVENTURE</span>
-                        <h1 id="chapterNumber">CHAPTER 01</h1>
-                        <div class="page-divider">✦ ✧ ✦</div>
-                        <h2 id="chapterTitle">Living World</h2>
+
+                        <span class="small-label">
+                            A NEW ADVENTURE
+                        </span>
+
+                        <h1 id="chapterNumber">
+                            CHAPTER 01
+                        </h1>
+
+                        <div class="page-divider">
+                            ✦ ✧ ✦
+                        </div>
+
+                        <h2 id="chapterTitle">
+                            Living World
+                        </h2>
+
                         <p id="chapterDescription">
                             Discover a little world where plants grow,
                             nature responds, and tiny wonders come to life.
                         </p>
-                        <div class="chapter-progress"><span id="chapterProgress"></span><progress id="chapterBar" value="0" max="3"></progress></div><span class="page-note">Turn the page to explore more.</span>
+
+                        <div class="chapter-progress">
+                            <span id="chapterProgress"></span>
+
+                            <progress
+                                id="chapterBar"
+                                value="0"
+                                max="3">
+                            </progress>
+                        </div>
+
+                        <span class="page-note">
+                            Turn the page to explore more.
+                        </span>
+
                     </div>
                 </div>
 
-                
-                
                 <!-- Right page -->
+
                 <div class="right-page">
+
                     <a href="living-world/index.html"
-                    class="chapter-preview-link"
-                    id="chapterPreviewLink">
+                       class="chapter-preview-link"
+                       id="chapterPreviewLink">
 
-                    <img
-                        src="assets/living-world-preview.png"
-                        alt="Living World Preview"
-                        class="chapter-preview-image"
-                        id="chapterPreviewImage"
-                    >
+                        <img
+                            src="assets/living-world-preview.png"
+                            alt="Living World Preview"
+                            class="chapter-preview-image"
+                            id="chapterPreviewImage"
+                        >
 
-                    <h2 id="chapterPreviewTitle">Living World</h2>
-                    <p id="chapterPreviewHint">Click to explore this world ✧</p>
+                        <h2 id="chapterPreviewTitle">
+                            Living World
+                        </h2>
 
-                </a>
+                        <p id="chapterPreviewHint">
+                            Click to explore this world ✧
+                        </p>
 
-            </div>
+                    </a>
 
-
+                </div>
 
                 <!-- Animated page -->
+
                 <div class="turn-page" id="turnPage">
                     <div class="turn-front"></div>
                     <div class="turn-back"></div>
@@ -84,12 +134,21 @@
         </section>
 
         <footer class="book-footer">
-            <span id="overallProgress"></span> <button id="endingButton" class="nav-button" hidden>✧ View ending</button>
+
+            <span id="overallProgress"></span>
+
+            <button id="endingButton"
+                    class="nav-button"
+                    hidden>
+                ✧ View ending
+            </button>
+
         </footer>
 
     </main>
 
     <script src="js/book.js"></script>
+    <script src="js/spirit.js"></script>
 
-<script src="js/spirit.js"></script></body>
+</body>
 </html>
