@@ -1,119 +1,368 @@
-# 🌸 Paper Universe — Interactive Pop-Up World
 
-**Paper Universe** is an interactive, multi-module digital pop-up book and paper-cut collage experience built with **Python**, **Streamlit**, **HTML5/CSS3**, **JavaScript (ES6+)**, and **p5.js**. Designed with a warm, tactile aesthetic and zero-clutter full-bleed framing, the project transforms a standard browser viewport into a handcrafted miniature ecosystem where gentle environmental interactions bring layered paper worlds to life.
+# 🌸 Paper Universe 2.0 — A Little World to Grow
 
-> **Exhibition Display Mode:** Optimized for **1920 × 1080 (16:9)** full-bleed presentation at Retina sharpness (`pixelDensity(2)`).
+**An interactive digital pop-up book where imagination, discovery, and small acts of care bring a magical paper universe back to life.**
 
----
+**PolyU School of Design | SD5913 — Programming for Artists and Designers**
 
-## 🖼️ Visual Preview
+[🎮 Play Paper Universe](https://sd5913.github.io/paper-universe/) · [📖 Development Process](./PROCESS.md) · [🛠 Technical Agreement](./TECHNICAL_AGREEMENT.md)
 
-<!-- Replace the path below with a screenshot of your 16:9 full-screen meadow in assets/ -->
-<!-- ![Living World — The Origami Meadow](assets/preview_16x9.png) -->
-
-- **Live Entry:** Opens directly into *Living World: The Origami Meadow* with zero external UI chrome or scrollbars.
-- **Pop-Up Transitions:** Features tactile page-corner curl interactions that bridge between narrative worlds.
+![Paper Universe — The Restored Storybook](assets/screenshots/home.webp)
 
 ---
 
-## 🌍 The Paper Universe Ecosystem
+## 📖 Project Overview
 
-**Paper Universe** is architected as a modular multi-world web installation where each module explores a distinct sensory and environmental theme:
+Paper Universe is an interactive browser-based experience inspired by traditional pop-up books, origami, and handcrafted paper-cut illustrations.
 
-| Module | File | Description |
-| :--- | :--- | :--- |
-| **Living World** *(Flagship)* | `modules/living.py` | **The Origami Meadow** — Nurture sprouts, wake the Flower Fairy, toggle Day/Dusk lighting, catch fireflies, and craft ecological wonders. |
-| **Weather World** | `modules/weather.py` | Atmospheric paper-cut climate simulation triggered via page-corner flip from Living World. |
-| **Secret World** | `modules/secret.py` | Hidden interactive paper diorama layer unlocked through exploration. |
-| **World Experience** | `modules/experience.py` | Unified multi-sensory narrative journey across the Paper Universe. |
+The experience begins in a magical world that has lost its vitality. Players open an enchanted storybook and explore three interconnected worlds, discovering hidden combinations, nurturing nature, and collecting magical energy.
 
----
+Rather than focusing on competition or time pressure, Paper Universe encourages curiosity, experimentation, gentle interaction, and playful discovery.
 
-## ✨ Key Features (*Living World: The Origami Meadow*)
-
-- **🧚 Guided Discovery & Awakening:** Navigate the 4-page illustrated *Origami Meadow Guide* (`dialog.PNG`) and tap the mushroom door to wake the sleeping Flower Fairy (`fairy.PNG`).
-- **💧 Botanical Nurturing:** Pick up the wooden watering can, scoop water from the pond, and hold over soil sprouts to bloom multi-stage paper flowers (`flower1.PNG`–`flower3.PNG`).
-- **🌗 Dynamic Day / Dusk Cycle:** Switch between sunlit meadow greens and twilight blues to awaken nocturnal creatures (`owl.png`), reveal the moon and stars (`moon.png`, `star.png`), and spawn glowing fireflies (`firefly.PNG`).
-- **🏮 Firefly Lantern & Workbench Crafting:** Catch 5 fireflies to illuminate the fairy's lantern (`lantern.PNG`), harvest sky energy orbs, and craft ecological wonders at the workbench.
-- **🎵 Procedural Web Audio & Particles:** Real-time Web Audio API harmonic chimes paired with particle bursts (`HarvestParticles`, `SkyEnergyOrbs`) provide immediate tactile feedback.
-- **📦 Self-Contained Base64 Asset Pipeline:** Runtime image serialization (`load_asset_data_uri`) embeds all transparent PNG sprites directly as Data URIs, guaranteeing zero broken assets across local and cloud deployments.
+By completing all three worlds, players restore the magic of the storybook and transform the damaged landscape into a vibrant paper universe.
 
 ---
 
-## 🎮 Controls & Interaction Guide
+## 🌍 Explore Three Magical Worlds
 
-| Action | Input | Effect in Meadow |
-| :--- | :--- | :--- |
-| **Read Meadow Guide** | Click `Next >` on scroll | Advances through the 4-step illustrated onboarding guide (`1/4`–`4/4`). |
-| **Wake Flower Fairy** | Click mushroom door / fairy | Awakens the Flower Fairy and unlocks meadow interactions. |
-| **Refill & Water Sprouts** | Click watering can → Pond → Hold on sprout | Scoops pond water and blooms multi-stage paper flowers. |
-| **Toggle Day / Dusk** | Click Day/Dusk lighting switch | Transitions sky lighting, awakens the owl, and spawns fireflies. |
-| **Catch Fireflies** | Click glowing fireflies at dusk | Collects up to 5 fireflies to charge the fairy's lantern. |
-| **Craft & Turn Page** | Click Workbench / Bottom-right page corner | Crafts meadow wonders and curls the page corner toward *Weather World*. |
+### 🌱 Chapter 1 — Living World: The Origami Meadow
+
+![Living World](assets/screenshots/living.webp)
+
+A peaceful paper meadow where players nurture plants, awaken a Flower Fairy, and discover the relationship between nature and magical energy.
+
+**Key interactions:**
+
+- Awaken the Flower Fairy.
+- Collect water from the pond and nurture plants.
+- Switch between daytime and dusk.
+- Discover nocturnal creatures and collect fireflies.
+- Craft magical objects through environmental exploration.
+
+**Discovery goal:** 3 discoveries.
 
 ---
 
-## 🗂️ Repository Structure
+### 🌈 Chapter 2 — Weather World
 
-- `app.py` — Main Streamlit application shell & 16:9 full-bleed viewport CSS controller
-- `modules/living.py` — Living World: The Origami Meadow (p5.js canvas, state machines & Base64 loader)
-- `modules/weather.py` — Weather World module
-- `modules/secret.py` — Secret World module
-- `modules/experience.py` — World Experience module
-- `assets/` — High-resolution transparent PNG paper-cut sprites (`fairy.PNG`, `lantern.PNG`, `frog.PNG`, `lotus.png`, `flower1.PNG`–`flower3.PNG`, etc.)
-- `living_world_standalone.html` — Standalone single-file HTML build (runs offline without a Python server)
-- `PROCESS.md` — Comprehensive design & development process documentation
-- `TECHNICAL_AGREEMENT.md` — Team integration conventions & technical architecture agreement
-- `pyproject.toml` & `uv.lock` — Python project dependencies & locked environment configuration
+![Weather World](assets/screenshots/weather.webp)
+
+An open-ended interactive sky where players experiment with weather elements and discover unexpected atmospheric reactions.
+
+Players can freely add, drag, move, and combine the Sun, Cloud, Rain, Snow, and Wind.
+
+**Key interactions:**
+
+- Create weather elements using the interactive toolbar.
+- Drag and combine elements to discover new weather conditions.
+- Bring the Sun near Rain to create a rainbow.
+- Discover animated weather events, including blizzards and tornadoes.
+- Experience procedural sound effects and continuous environmental animations.
+
+**Discovery goal:** 6 discoveries.
+
+---
+
+### 💎 Chapter 3 — Crystal World
+
+![Crystal World](assets/screenshots/crystal.webp)
+
+A mysterious paper-cut cavern where natural elements can be combined to awaken hidden magical objects.
+
+Players explore relationships between sunlight, spring rain, rocks, wildflowers, and crystals through drag-and-drop interactions.
+
+**Key interactions:**
+
+- Drag natural elements together to discover hidden recipes.
+- Create new objects through successful combinations.
+- Explore the recipe book and interactive guidance.
+- Awaken the final Origami Heart.
+- Experience magical particles, sound effects, and visual feedback.
+
+The Origami Heart remains hidden until the required fusion is successfully completed.
+
+**Discovery goal:** 3 discoveries.
+
+---
+
+## ✨ Narrative Progression
+
+The three worlds form a connected narrative rather than three isolated interactive demonstrations.
+
+The experience follows this progression:
+
+1. Enter the damaged magical landscape.
+2. Open the enchanted storybook.
+3. Discover the three magical worlds.
+4. Collect all 12 discoveries.
+5. Restore the magic of the storybook.
+6. Return to the restored paper universe.
+
+Progress is saved locally in the browser, allowing players to return to the storybook without losing their discoveries.
+
+The Start Over option allows players to restart the narrative after confirmation.
+
+---
+
+## 🎨 Visual and Experience Design
+
+Paper Universe adopts a consistent handcrafted aesthetic inspired by physical paper art.
+
+The visual design combines:
+
+- Layered paper-cut illustrations.
+- Soft pastel colours and tactile paper textures.
+- Origami-inspired interactive objects.
+- Gentle shadows and environmental animations.
+- Illustrated guidance and storybook transitions.
+- A magical fairy companion across the worlds.
+- Contrasting visual states before and after magical restoration.
+
+Each world has its own atmosphere while remaining part of the same visual universe.
+
+---
+
+## 🎵 Audio Design
+
+The final experience includes procedural background music and interactive sound effects.
+
+- Homepage: a gentle storybook-inspired melody.
+- Living World: light and peaceful background music.
+- Weather World: playful music and weather fusion feedback.
+- Crystal World: slower, mysterious ambient music.
+
+Music is generated through original procedural note sequences using the Web Audio API rather than licensed music recordings.
+
+Browser audio may require an initial click or other user interaction before playback begins.
+
+---
+
+## 🎮 How to Play
+
+| Interaction | Input |
+| --- | --- |
+| Open the storybook | Click the book or Open the Book button |
+| Explore chapters | Use the storybook navigation |
+| Enter a world | Click its chapter entrance |
+| Interact with objects | Click, drag, or hold depending on the object |
+| Discover combinations | Bring compatible elements together |
+| View instructions | Click Guide |
+| Return to the storybook | Click Return to Book |
+| Control background music | Use the Sound control |
+| Restart the adventure | Click Start Over and confirm |
+
+The experience is designed primarily for desktop mouse and trackpad interaction.
+
+For the best visual experience, use a modern desktop browser in fullscreen mode with a 16:9 display.
 
 ---
 
 ## 🚀 Getting Started
 
-### Option A: Run via Streamlit (Recommended Full Experience)
+### Option A — Play Online (Recommended)
 
-1. **Clone the repository:**
-   `git clone https://github.com/634461276-boop/paper-universe.git`
-   `cd paper-universe`
+No installation is required.
 
-2. **Install dependencies (Python 3.10+, tested on 3.14):**
-   `uv sync` *(or `pip install streamlit`)*
+**[Launch Paper Universe 2.0](https://sd5913.github.io/paper-universe/)**
 
-3. **Start the local server:**
-   `streamlit run app.py`
+The complete experience is hosted through GitHub Pages.
 
-4. **Enter 16:9 Full-Bleed Exhibition Mode:**
-   - Open `http://localhost:8501` in Google Chrome.
-   - Enter browser Full-Screen mode and press **`Command + Shift + F`** (macOS) to hide the browser tab bar and address bar.
+### Option B — Run Locally
 
-### Option B: Standalone Offline HTML Preview
+Requirements:
 
-- Double-click `living_world_standalone.html` in Finder/Explorer to open *Living World* directly in any modern browser without running Python or Streamlit.
+- Python 3
+- Git
+- A modern web browser
+- Internet access for external p5.js dependencies
+
+Clone the official project repository:
+
+```bash
+git clone https://github.com/sd5913/paper-universe.git
+cd paper-universe
+```
+
+Start a local HTTP server:
+
+```bash
+python3 -m http.server 8012
+```
+
+Alternatively, if uv is installed:
+
+```bash
+uv run python -m http.server 8012
+```
+
+Open the following address in your browser:
+
+http://127.0.0.1:8012/
+
+The final integrated experience starts from `index.html`.
+
+Streamlit is not required to launch the final browser-based version.
 
 ---
 
-## 📖 Documentation
+## 🛠 Technical Architecture
 
-- **[`PROCESS.md`](./PROCESS.md):** Full documentation of visual concept, Base64 asset pipeline, 5-phase iterative development timeline, 16:9 full-bleed adaptation, and QA testing checklist.
-- **[`TECHNICAL_AGREEMENT.md`](./TECHNICAL_AGREEMENT.md):** Multi-module routing conventions and repository collaboration guidelines.
+The final integrated experience uses a static web architecture with shared JavaScript systems connecting the three interactive worlds.
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Application structure and world interfaces |
+| CSS3 | Responsive layouts, visual styling, and transitions |
+| JavaScript | Interaction logic, state management, and narrative progression |
+| p5.js | Creative coding, canvas rendering, and animations |
+| Web Audio API | Procedural music and interactive audio feedback |
+| LocalStorage | Persistent discoveries and narrative progress |
+| Python | Local development server and earlier prototypes |
+| Streamlit | Earlier modular application prototypes |
+| Git / GitHub | Version control and team collaboration |
+| GitHub Pages | Online deployment |
 
 ---
 
-## 🛠️ Tech Stack
+## 🗂 Repository Structure
 
-- **Application Shell:** Python, Streamlit (`layout="wide"`, custom full-viewport CSS)
-- **Creative Coding & Rendering:** HTML5, CSS3, JavaScript (ES6+), p5.js (`pixelDensity(2)`)
-- **Audio & Particles:** Web Audio API, custom 2D particle emitters
-- **Environment & Version Control:** `uv`, Git / GitHub (`main` branch)
+```text
+paper-universe/
+├── index.html
+├── book.html
+├── assets/
+│   └── screenshots/
+├── css/
+├── js/
+│   ├── homepage.js
+│   ├── book.js
+│   ├── progress.js
+│   ├── spirit.js
+│   ├── story.js
+│   ├── world-turn.js
+│   └── experience-polish.js
+├── living-world/
+│   └── index.html
+├── weather_world/
+│   └── index.html
+├── secret_world/
+│   ├── index.html
+│   ├── assets/
+│   └── js/
+├── modules/
+├── app.py
+├── living_world_standalone.html
+├── README.md
+├── PROCESS.md
+├── TECHNICAL_AGREEMENT.md
+├── pyproject.toml
+└── uv.lock
+```
+
+The root HTML files and the three world directories form the final playable experience.
+
+Earlier Python and Streamlit modules are retained as part of the project's development history.
 
 ---
 
-## 👥 Authors & Credits
+## 👥 Team Members and Contributions
 
-- **Interactive Design, Visual Assets & Creative Coding:** Paper Universe Project Team
-- **Core Module (*Living World: The Origami Meadow*):** Designed and engineered with a human-centered, tactile craft philosophy.
-## Narrative and audiovisual polish (December 4)
+Paper Universe was developed collaboratively by four students, with individual responsibilities and shared integration work.
 
-Run the static experience from the repository root with `uv run python -m http.server 8012` and open `http://127.0.0.1:8012/`. Click to enable browser audio. The Sound control toggles the new synthesized music and effects; Start Over clears story and discovery progress after confirmation. Crystal World uses seven separate WebP sprites, English instructions, and a stationary camera during the heart awakening. The original three recipes and progress identifiers are retained. Music is an original procedural note sequence, not a licensed recording.
+| Team Member | Primary Responsibility | Contributions |
+| --- | --- | --- |
+| **Guo Zijun** | Weather World, Project Coordination and Final Integration | Weather interaction design, combination mechanics, visual assets, animations, narrative progression, magical restoration, shared interface improvements, audiovisual polish, Crystal World refinement, homepage refinement, integration and deployment. |
+| **Zhou Xuantong** | Living World | Meadow interaction design, botanical nurturing, fairy interactions, day/dusk system, firefly collection, crafting mechanics, and Living World implementation. |
+| **Meng Wenxuan** | Crystal World | Initial Crystal World design, element combination mechanics, recipe system, and original cavern implementation. |
+| **Zhao Xiuwei** | Homepage and Storybook Interface | Initial homepage design, storybook interface, visual presentation, and world navigation implementation. |
 
-Validation still required on the target browser: complete all three worlds using actual pointer interactions, listen to each weather effect, check the recipe book and final heart, verify the restored home and reset. The Living World still relies on its existing large embedded assets and external p5.js CDN. Browser autoplay and cross-document transitions vary by browser.
+### Final Integration and Refinement
+
+Following the initial development of the individual modules, Guo Zijun led the final integration and experience refinement.
+
+This included:
+
+- Connecting the three worlds through a unified narrative.
+- Redesigning the homepage's narrative and magical restoration states.
+- Refining the Crystal World interface and interactive assets.
+- Introducing shared discovery feedback and completion indicators.
+- Adding procedural background music across the experience.
+- Improving Weather World sound effects.
+- Fixing the premature appearance of the Origami Heart.
+- Coordinating final integration, browser testing, and GitHub Pages deployment.
+
+The final experience builds upon the original contributions of all four team members.
+
+---
+
+## 🔄 Development Process
+
+The project evolved through multiple stages of collaborative development:
+
+1. Initial concept exploration and interaction experiments.
+2. Development of the Weather World prototype.
+3. Expansion into a multi-world paper universe.
+4. Parallel development of individual modules.
+5. Integration of three playable worlds.
+6. Storybook navigation and narrative progression.
+7. Final audiovisual refinement and online deployment.
+
+Git commits, branches, pull requests, issues, and project documentation record the development process.
+
+For further details, see [PROCESS.md](./PROCESS.md).
+
+---
+
+## 🧪 Testing and Known Limitations
+
+The integrated experience has undergone local browser testing and an online smoke test following GitHub Pages deployment.
+
+The final refinement includes improvements to navigation, discovery feedback, visual consistency, audio, and the Crystal World ending interaction.
+
+Current limitations include:
+
+- Browser audio requires user interaction before playback.
+- Page transitions may behave differently across browsers.
+- Living World contains large embedded visual assets.
+- Some external dependencies require internet access.
+- The experience is primarily designed for desktop pointer interaction.
+- Full mobile, touch, keyboard accessibility, and cross-browser compatibility have not been comprehensively validated.
+
+Further playtesting and design iteration are documented separately in PROCESS.md.
+
+---
+
+## 🤖 AI-Assisted Development
+
+AI tools were used during development to support creative exploration, visual asset production, coding assistance, debugging, and documentation.
+
+The team directed the design decisions, evaluated generated outputs, selected and refined assets, tested interactions, and integrated the individual modules.
+
+AI-assisted outputs were treated as development materials requiring human review and refinement.
+
+---
+
+## 📚 Project Documentation
+
+- [PROCESS.md](./PROCESS.md) — Design development, iteration, and reflection.
+- [TECHNICAL_AGREEMENT.md](./TECHNICAL_AGREEMENT.md) — Team collaboration and technical conventions.
+- [GitHub Issues](https://github.com/sd5913/paper-universe/issues) — Task tracking and development feedback.
+- [Pull Requests](https://github.com/sd5913/paper-universe/pulls?q=is%3Apr) — Integration history and code changes.
+
+---
+
+## 🎓 Academic Context
+
+**Course:** SD5913 — Programming for Artists and Designers
+
+**Programme:** MSc Innovative Multimedia Entertainment
+
+**Institution:** School of Design, The Hong Kong Polytechnic University
+
+**Academic Year:** 2026–2027
+
+**Project:** Group Final Project
+
+---
+
+*Made of paper, imagination & little wonders.*
