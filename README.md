@@ -1,11 +1,10 @@
-
 # 🌸 Paper Universe 2.0 — A Little World to Grow
 
 **An interactive digital pop-up book where imagination, discovery, and small acts of care bring a magical paper universe back to life.**
 
 **PolyU School of Design | SD5913 — Programming for Artists and Designers**
 
-[🎮 Play Paper Universe](https://sd5913.github.io/paper-universe/) · [📖 Development Process](./PROCESS.md) · [🛠 Technical Agreement](./TECHNICAL_AGREEMENT.md)
+[🎮 Play Paper Universe](https://sd5913.github.io/paper-universe/) · [📖 Development Process](./PROCESS.md) · [🧪 Testing & Feedback](./PLAYTESTING.md) · [🛠 Technical Agreement](./TECHNICAL_AGREEMENT.md)
 
 ![Paper Universe — The Restored Storybook](assets/screenshots/home.webp)
 
@@ -20,6 +19,11 @@ The experience begins in a magical world that has lost its vitality. Players ope
 Rather than focusing on competition or time pressure, Paper Universe encourages curiosity, experimentation, gentle interaction, and playful discovery.
 
 By completing all three worlds, players restore the magic of the storybook and transform the damaged landscape into a vibrant paper universe.
+
+
+### Intended Audience
+
+Paper Universe is designed for casual players, students, and audiences interested in interactive art, handcrafted aesthetics, and relaxed digital exploration. It encourages creative experimentation and discovery without competitive pressure or strict time limits.
 
 ---
 
@@ -174,7 +178,7 @@ Requirements:
 - Python 3
 - Git
 - A modern web browser
-- Internet access for external p5.js dependencies
+- Internet access for cloning the repository, online deployment, and any remaining external resources
 
 Clone the official project repository:
 
@@ -202,6 +206,8 @@ http://127.0.0.1:8012/
 The final integrated experience starts from `index.html`.
 
 Streamlit is not required to launch the final browser-based version.
+
+Living World uses a locally bundled copy of p5.js 1.9.0, introduced in [PR #16](https://github.com/sd5913/paper-universe/pull/16), to remove its reliance on the previous external CDN. No API keys or additional secret configuration are required for the final static experience.
 
 ---
 
@@ -231,7 +237,8 @@ paper-universe/
 ├── index.html
 ├── book.html
 ├── assets/
-│   └── screenshots/
+│   ├── screenshots/
+│   └── vendor/  # Local p5.js and licence
 ├── css/
 ├── js/
 │   ├── homepage.js
@@ -254,6 +261,7 @@ paper-universe/
 ├── living_world_standalone.html
 ├── README.md
 ├── PROCESS.md
+├── PLAYTESTING.md
 ├── TECHNICAL_AGREEMENT.md
 ├── pyproject.toml
 └── uv.lock
@@ -323,12 +331,12 @@ Current limitations include:
 
 - Browser audio requires user interaction before playback.
 - Page transitions may behave differently across browsers.
-- Living World contains large embedded visual assets.
-- Some external dependencies require internet access.
+- Living World contains large embedded visual assets and may briefly display a blank screen during initial loading.
+- Restricted-network operation and loading-error recovery have not been comprehensively validated.
 - The experience is primarily designed for desktop pointer interaction.
 - Full mobile, touch, keyboard accessibility, and cross-browser compatibility have not been comprehensively validated.
 
-Further playtesting and design iteration are documented separately in PROCESS.md.
+Tutor reviews and informal peer feedback informed the narrative, onboarding and interaction refinements. Formal independent participant playtesting has not been documented. See [PLAYTESTING.md](./PLAYTESTING.md) and [PROCESS.md](./PROCESS.md) for evaluation evidence and limitations.
 
 ---
 
@@ -342,9 +350,24 @@ AI-assisted outputs were treated as development materials requiring human review
 
 ---
 
+## 📜 Credits and Third-Party Resources
+
+- **Design and development:** Paper Universe project team.
+- **Visual assets:** Team-created and AI-assisted paper-cut illustrations and interactive objects.
+- **AI assistance:** ChatGPT supported concept development, asset generation, coding, debugging and documentation; outputs were reviewed and refined by the team.
+- **Creative coding:** [p5.js](https://p5js.org/), version 1.9.0, with its accompanying [licence](./assets/vendor/p5-LICENSE.txt) included in the repository.
+- **Audio:** Procedural melodies and interaction sounds generated through the Web Audio API.
+- **Development tools:** Visual Studio Code, Python, Streamlit, uv, Git and GitHub.
+- **Hosting:** GitHub Pages.
+
+---
+
 ## 📚 Project Documentation
 
 - [PROCESS.md](./PROCESS.md) — Design development, iteration, and reflection.
+- [PLAYTESTING.md](./PLAYTESTING.md) — Tutor and peer feedback, testing, design responses and evaluation limitations.
+- [Repository Projects](https://github.com/sd5913/paper-universe/projects) — Entry point for linked project planning boards.
+- [Release History](https://github.com/sd5913/paper-universe/releases) — Published versions and release notes.
 - [TECHNICAL_AGREEMENT.md](./TECHNICAL_AGREEMENT.md) — Team collaboration and technical conventions.
 - [GitHub Issues](https://github.com/sd5913/paper-universe/issues) — Task tracking and development feedback.
 - [Pull Requests](https://github.com/sd5913/paper-universe/pulls?q=is%3Apr) — Integration history and code changes.
