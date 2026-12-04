@@ -5,8 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paper Universe</title>
+
     <link rel="stylesheet" href="css/homepage.css">
-<link rel="stylesheet" href="css/story.css"></head>
+    <link rel="stylesheet" href="css/story.css">
+    <link rel="stylesheet" href="css/world-turn.css">
+
+    <script src="js/progress.js"></script>
+
+    <script>
+        document.documentElement.dataset.magic =
+            window.PaperProgress.complete() ? "restored" : "lost";
+    </script>
+</head>
 
 <body>
     <main class="home-screen">
@@ -17,30 +27,39 @@
         </header>
 
         <section class="welcome">
-            <p class="eyebrow">A LITTLE WORLD BETWEEN THE PAGES</p>
-            <h2>Every page holds<br>a new adventure.</h2>
-            <p>Are you ready to discover what's inside?</p>
+            <p class="eyebrow" id="homeEyebrow">
+                A WORLD THAT HAS LOST ITS MAGIC
+            </p>
+
+            <h2 id="homeTitle">
+                Every world needs<br> a little magic.
+            </h2>
+
+            <p id="homeDescription">
+                Open the forgotten storybook and restore its lost wonders.
+            </p>
         </section>
 
+        <section class="book-area">
 
-<section class="book-area">
+            <a href="book.html"
+               class="book-link"
+               aria-label="Open the storybook">
 
-    <a href="book.html"
-       class="book-link"
-       aria-label="Open the storybook">
+                <img
+                    src="assets/book-cover-faded.png"
+                    alt="Paper Universe Storybook"
+                    class="closed-book"
+                    id="homeBook"
+                >
 
-        <img
-            src="assets/storybook.png"
-            alt="Paper Universe Storybook"
-            class="closed-book"
-        >
+                <span class="open-hint">
+                    ✧ OPEN THE BOOK ✧
+                </span>
 
-        <span class="open-hint">✧ OPEN THE BOOK ✧</span>
+            </a>
 
-    </a>
-
-</section>
-
+        </section>
 
         <img
             src="assets/cloud-front.png"
@@ -59,14 +78,25 @@
             class="floating-cloud cloud-three"
             alt=""
         >
+
         <div class="floating-star star-one">✦</div>
         <div class="floating-star star-two">✧</div>
 
         <footer>
-            <span>Made of paper, imagination & little wonders.</span>
+            <span id="homeFooter">
+                Every little discovery brings magic back.
+            </span>
         </footer>
 
     </main>
+
+    <button class="story-button" id="storyButton">
+        ✧ Story
+    </button>
+
     <script src="js/homepage.js"></script>
-<script src="js/spirit.js"></script><button class="story-button" id="storyButton">✧ Story</button><script src="js/story.js"></script></body>
+    <script src="js/spirit.js"></script>
+    <script src="js/story.js"></script>
+
+<script src="js/experience-polish.js"></script></body>
 </html>

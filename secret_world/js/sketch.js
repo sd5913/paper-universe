@@ -7,8 +7,10 @@ let cavern;
 let setupError = null;
 let debugMode = false;
 let bgImage = null;
+const crystalArt = {};
 
 function preload() {
+  for(const type of Object.keys(ELEMENT_INFO)) crystalArt[type]=loadImage(`assets/${type}.webp`);
   // 预加载背景图（用于替代程序生成的洞窟背景）
   try {
     bgImage = loadImage('assets/background.jpg?v=3',
@@ -42,9 +44,9 @@ function setup() {
     // 首次提示
     setTimeout(function() {
       try {
-        notify('✦ 水晶洞窟 — 拖拽元素进行合成', CONFIG.PALETTE.accent);
+        notify('Crystal World — drag elements together', CONFIG.PALETTE.accent);
         setTimeout(function() {
-          notify('提示：岩石 + 春雨 = 原石', CONFIG.PALETTE.accentWarm);
+          notify('Hint: Rock + Spring Rain = Raw Stone', CONFIG.PALETTE.accentWarm);
         }, 2000);
       } catch(e) {}
     }, 500);
@@ -127,7 +129,7 @@ function draw() {
   if (STATE.showHelp) { try { _drawHelp(); } catch(e) {} }
   if (STATE.showRecipes) { try { _drawRecipeBook(); } catch(e) {} }
 
-  // 调试信息（按 D 切换）
+  // Debug info（按 D 切换）
   if (debugMode) { try { _drawDebug(); } catch(e) {} }
 }
 
@@ -179,13 +181,13 @@ function _drawTopBar() {
   textSize(14);
   textAlign(LEFT, CENTER);
   textStyle(BOLD);
-  text('✦ 折光之森 — 水晶洞窟', 14, 18);
+  text('Crystal World', 14, 18);
   textStyle(NORMAL);
 
   let prog = cavern.getProgress();
   textAlign(RIGHT, CENTER);
   textSize(11);
-  text('配方 ' + prog.found + '/' + prog.total + '  |  H 帮助  B 配方  R 重置  D 调试', CONFIG.CANVAS_W - 14, 18);
+  text('Recipes ' + prog.found + '/' + prog.total + ' | H Help · B Recipes · R Reset', CONFIG.CANVAS_W - 14, 18);
 
   // 亮度指示器
   let litW = 80;
@@ -227,7 +229,7 @@ function _drawHelp() {
   fill(0, 0, 0, 160);
   rect(0, 0, CONFIG.CANVAS_W, CONFIG.CANVAS_H);
 
-  let pw = 440, ph = 420;
+  let pw = 650, ph = 420;
   let px = (CONFIG.CANVAS_W - pw) / 2, py = (CONFIG.CANVAS_H - ph) / 2;
 
   fill(CONFIG.PALETTE.paper);
@@ -242,23 +244,23 @@ function _drawHelp() {
   textSize(20);
   textAlign(CENTER, TOP);
   textStyle(BOLD);
-  text('✦ 水晶洞窟 — 操作指南', px + pw / 2, py + 18);
+  text('Crystal World — Guide', px + pw / 2, py + 18);
   textStyle(NORMAL);
 
   let lines = [
-    ['拖拽元素', '按住元素拖动到另一个元素上'],
-    ['岩石 + 春雨', '→ 原石（多面体矿石生长）'],
-    ['原石 + 太阳', '→ 发光水晶（粉白色光晕）'],
-    ['发光水晶 + 野花丛', '→ 折纸之心（生命之树）'],
+    ['Drag elements', 'Drag one element onto another'],
+    ['Rock + Spring Rain', '→ Raw Stone'],
+    ['Raw Stone + Sun', '→ Luminous Crystal'],
+    ['Luminous Crystal + Wildflowers', '→ Origami Heart'],
     ['', ''],
-    ['洞窟亮度', '每完成一个合成，洞窟逐渐变亮'],
-    ['水晶光斑', '水晶会向墙壁投射几何光斑'],
-    ['折纸之心', '完成全部3个配方后激活终极动画'],
+    ['Cavern light', 'Each recipe brightens the cavern'],
+    ['Crystal glow', 'Crystals cast magical light'],
+    ['Origami Heart', 'Complete all three recipes'],
     ['', ''],
-    ['H 键', '打开/关闭此帮助'],
-    ['B 键', '打开/关闭配方图鉴'],
-    ['R 键', '重置洞窟'],
-    ['D 键', '调试信息'],
+    ['H', 'Toggle help'],
+    ['B', 'Toggle recipe book'],
+    ['R', 'Reset cavern'],
+    ['D', 'Debug info'],
   ];
 
   textSize(12);
@@ -271,13 +273,13 @@ function _drawHelp() {
     text(lines[i][0], px + 30, ly);
     fill(CONFIG.PALETTE.inkSoft);
     textStyle(NORMAL);
-    text(lines[i][1], px + 200, ly);
+    text(lines[i][1], px + 255, ly);
   }
 
   fill(CONFIG.PALETTE.inkSoft);
   textSize(11);
   textAlign(CENTER, BOTTOM);
-  text('按 H 关闭', px + pw / 2, py + ph - 10);
+  text('Press H to close', px + pw / 2, py + ph - 10);
 }
 
 // ===== 配方图鉴 =====
@@ -301,7 +303,7 @@ function _drawRecipeBook() {
   textSize(20);
   textAlign(CENTER, TOP);
   textStyle(BOLD);
-  text('✦ 配方图鉴', px + pw / 2, py + 18);
+  text('Recipe Book', px + pw / 2, py + 18);
   textStyle(NORMAL);
 
   for (let i = 0; i < RECIPES.length; i++) {
@@ -315,7 +317,8 @@ function _drawRecipeBook() {
       textSize(15);
       textAlign(LEFT, TOP);
       textStyle(BOLD);
-      text(r.name + ' (' + r.nameEn + ')', px + 30, ry);
+      text(r.name, px + 30, ry);
+      push(); imageMode(CENTER); for(const [j,t] of [...r.inputs,r.output].entries()){const a=crystalArt[t]; if(a&&a.width>1){const k=32/max(a.width,a.height);image(a,px+pw-110+j*34,ry+8,a.width*k,a.height*k);}} pop();
       textStyle(NORMAL);
 
       // 配方内容
@@ -335,11 +338,11 @@ function _drawRecipeBook() {
       textSize(15);
       textAlign(LEFT, TOP);
       textStyle(BOLD);
-      text('??? — 未发现', px + 30, ry);
+      text('??? — Undiscovered', px + 30, ry);
       textStyle(NORMAL);
       fill(200, 200, 200);
       textSize(12);
-      text('继续探索洞窟，尝试不同的元素组合…', px + 30, ry + 24);
+      text('Explore and try different combinations.', px + 30, ry + 24);
     }
 
     // 分隔线
@@ -354,7 +357,7 @@ function _drawRecipeBook() {
   fill(CONFIG.PALETTE.inkSoft);
   textSize(11);
   textAlign(CENTER, BOTTOM);
-  text('按 B 关闭', px + pw / 2, py + ph - 10);
+  text('Press B to close', px + pw / 2, py + ph - 10);
 }
 
 // ===== p5 交互 =====
@@ -386,8 +389,7 @@ function keyPressed() {
   if (key === 'r' || key === 'R') {
     if (cavern) {
       cavern.reset();
-      try { AudioManager.init(); } catch(e) {}
-      try { TextureManager.init(); } catch(e) {}
+      try { AudioManager.resume(); } catch(e) {}
     }
   }
 }

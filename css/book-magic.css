@@ -1,0 +1,189 @@
+
+/* ========================================
+   PAPER UNIVERSE
+   Storybook Magic Restoration
+   ======================================== */
+
+/* Lost magic background */
+
+html[data-magic="lost"] body {
+    background: #41464b;
+}
+
+html[data-magic="lost"] .book-screen {
+    background:
+        linear-gradient(
+            rgba(25, 27, 35, .12),
+            rgba(25, 27, 35, .18)
+        ),
+        url("../assets/landscape-faded.png")
+        center / cover fixed;
+}
+
+/* Header and footer */
+
+html[data-magic="lost"] .book-header,
+html[data-magic="lost"] .book-footer {
+    color: #f1e5cf;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .65);
+}
+
+/* Aged storybook */
+
+html[data-magic="lost"] .storybook {
+    filter: drop-shadow(
+        0 18px 22px rgba(0, 0, 0, .35)
+    );
+}
+
+/* Aged left page */
+
+html[data-magic="lost"] .left-page {
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #e9e0cd,
+            #c8b99e
+        );
+
+    border-color: rgba(110, 93, 69, .35);
+
+    box-shadow:
+        inset 0 0 35px rgba(105, 88, 62, .13);
+}
+
+/* Aged right page */
+
+html[data-magic="lost"] .right-page {
+    background: #d5c8ae;
+
+    border-color: rgba(110, 93, 69, .35);
+
+    box-shadow:
+        inset 0 0 35px rgba(105, 88, 62, .13);
+}
+
+/* Chapter text */
+
+html[data-magic="lost"] .page-inner h1 {
+    color: #696453;
+}
+
+html[data-magic="lost"] .page-inner h2 {
+    color: #596353;
+}
+
+html[data-magic="lost"] .page-inner p {
+    color: #69604f;
+}
+
+html[data-magic="lost"] .small-label,
+html[data-magic="lost"] .page-note {
+    color: #81735c;
+}
+
+html[data-magic="lost"] .page-divider {
+    color: #9c8965;
+}
+
+html[data-magic="lost"] .chapter-progress {
+    color: #596353;
+}
+
+/* Chapter preview */
+
+html[data-magic="lost"] .chapter-preview-image {
+    filter:
+        saturate(.45)
+        brightness(.94);
+
+    background: #e6dcc5;
+    border-color: #ac9876;
+
+    box-shadow:
+        0 8px 0 #b9aa8e,
+        0 14px 22px rgba(40, 35, 25, .25);
+}
+
+html[data-magic="lost"] .chapter-preview-link {
+    color: #596353;
+}
+
+html[data-magic="lost"]
+.chapter-preview-link:hover .chapter-preview-image {
+    filter:
+        saturate(.65)
+        brightness(1);
+
+    box-shadow:
+        0 10px 0 #b9aa8e,
+        0 18px 26px rgba(40, 35, 25, .3);
+}
+
+/* Aged turning paper */
+
+html[data-magic="lost"] .turn-front {
+    background:
+        linear-gradient(
+            90deg,
+            #bcae94,
+            #e7ddc8 15%,
+            #d1c2a6
+        );
+
+    border-color: rgba(110, 93, 69, .35);
+}
+
+html[data-magic="lost"] .turn-back {
+    background:
+        linear-gradient(
+            90deg,
+            #ddd1b9,
+            #bcae94
+        );
+
+    border-color: rgba(110, 93, 69, .35);
+}
+
+/* Navigation buttons */
+
+html[data-magic="lost"] .nav-button {
+    background: #e3d3b7;
+    color: #514b40;
+}
+
+/* Restored magic background */
+
+html[data-magic="restored"] .book-screen {
+    background:
+        linear-gradient(
+            rgba(221, 239, 241, .3),
+            rgba(232, 228, 203, .4)
+        ),
+        url("../assets/landscape-bg.png")
+        center / cover fixed;
+}
+
+/* Smooth visual transitions */
+
+.left-page,
+.right-page {
+    transition: background-color .6s ease;
+}
+
+.chapter-preview-image {
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        filter .6s ease;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .left-page,
+    .right-page,
+    .chapter-preview-image {
+        transition: none;
+    }
+}

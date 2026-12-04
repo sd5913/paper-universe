@@ -80,7 +80,7 @@ function renderChapter() {
     previewHint.textContent = "Click to explore this world ✧";
 
     const n=PaperProgress.count(chapter.theme), total=PaperProgress.totals[chapter.theme];
-    document.getElementById('chapterProgress').textContent=n===total?'✧ Chapter complete':`Magic restored: ${n} / ${total}`;
+    document.getElementById('chapterProgress').textContent=n===total?'✦ Chapter restored · '+n+'/'+total:`Magic restored: ${n} / ${total}`;
     const bar=document.getElementById('chapterBar');bar.max=total;bar.value=n;
     // Update page counter
     pageCounter.textContent =

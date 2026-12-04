@@ -67,7 +67,7 @@ const STATE = {
   cavernLit: 0,        // 0=漆黑, 1=完全点亮
   heartActivated: false,
   heartActivationProgress: 0, // 0~1
-  cameraZoom: 1,       // 镜头缩放（折纸之心激活时拉远）
+  cameraZoom: 1,       // 镜头缩放（Origami Heart激活时拉远）
   cameraTargetZoom: 1,
   elementsPulse: 0,    // 全局元素律动（结局时）
 };
@@ -96,47 +96,47 @@ const RECIPES = [
   {
     inputs: ['rock', 'rain'],
     output: 'raw_stone',
-    name: '原石',
+    name: 'Raw Stone',
     nameEn: 'Raw Stone',
-    desc: '洞窟墙壁上生长出立体的多面体折纸矿石',
+    desc: 'Rain reveals the hidden mineral.',
     tier: 1,
   },
   {
     inputs: ['raw_stone', 'sun'],
     output: 'crystal',
-    name: '发光水晶',
+    name: 'Luminous Crystal',
     nameEn: 'Luminous Crystal',
-    desc: '太阳的光芒被折进多面体内部，水晶散发温暖的粉白色光晕',
+    desc: 'Sunlight awakens the crystal.',
     tier: 2,
   },
   {
     inputs: ['crystal', 'flowers'],
     output: 'heart',
-    name: '折纸之心',
+    name: 'Origami Heart',
     nameEn: 'The Origami Heart',
-    desc: '洞窟中央巨大的白色折纸核心被激活，化作生命之树',
+    desc: 'The heart restores the cavern’s lost magic.',
     tier: 3,
   },
 ];
 
 // --- 基础元素（场景三可用） ---
-// 按目标图布局：岩石在左下角、春雨云在上方垂下、太阳在右上窗框、野花丛在右下
+// 按目标图布局：Rock在左下角、Spring Rain云在上方垂下、Sun在右上窗框、Wildflowers在右下
 const BASE_ELEMENTS = [
-  { type: 'rock',     name: '岩石',   x: 135, y: 500, color: '#a68b6a' },
-  { type: 'rain',     name: '春雨',   x: 265, y: 150, color: '#a8c4d4' },
-  { type: 'sun',      name: '太阳',   x: 725, y: 185, color: '#ffe4a1' },
-  { type: 'flowers',  name: '野花丛', x: 765, y: 500, color: '#f2a6a6' },
+  { type: 'rock',     name: 'Rock',   x: 135, y: 500, color: '#a68b6a' },
+  { type: 'rain',     name: 'Spring Rain',   x: 265, y: 150, color: '#a8c4d4' },
+  { type: 'sun',      name: 'Sun',   x: 725, y: 185, color: '#ffe4a1' },
+  { type: 'flowers',  name: 'Wildflowers', x: 765, y: 500, color: '#f2a6a6' },
 ];
 
 // --- 元素描述（用于绘制和提示） ---
 const ELEMENT_INFO = {
-  rock:       { name: '岩石',   nameEn: 'Rock',          tier: 0, color: '#a68b6a' },
-  rain:       { name: '春雨',   nameEn: 'Spring Rain',   tier: 0, color: '#a8c4d4' },
-  sun:        { name: '太阳',   nameEn: 'Sun',           tier: 0, color: '#ffe4a1' },
-  flowers:    { name: '野花丛', nameEn: 'Wildflowers',   tier: 0, color: '#f2a6a6' },
-  raw_stone:  { name: '原石',   nameEn: 'Raw Stone',     tier: 1, color: '#c4b090' },
-  crystal:    { name: '发光水晶', nameEn: 'Luminous Crystal', tier: 2, color: '#f8c6c6' },
-  heart:      { name: '折纸之心', nameEn: 'Origami Heart',  tier: 3, color: '#ffd1dc' },
+  rock:       { name: 'Rock',   nameEn: 'Rock',          tier: 0, color: '#a68b6a' },
+  rain:       { name: 'Spring Rain',   nameEn: 'Spring Rain',   tier: 0, color: '#a8c4d4' },
+  sun:        { name: 'Sun',   nameEn: 'Sun',           tier: 0, color: '#ffe4a1' },
+  flowers:    { name: 'Wildflowers', nameEn: 'Wildflowers',   tier: 0, color: '#f2a6a6' },
+  raw_stone:  { name: 'Raw Stone',   nameEn: 'Raw Stone',     tier: 1, color: '#c4b090' },
+  crystal:    { name: 'Luminous Crystal', nameEn: 'Luminous Crystal', tier: 2, color: '#f8c6c6' },
+  heart:      { name: 'Origami Heart', nameEn: 'Origami Heart',  tier: 3, color: '#ffd1dc' },
 };
 
 // --- 辅助函数 ---
